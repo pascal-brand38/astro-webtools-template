@@ -20,7 +20,7 @@ pnpm install
 
 ### Rebasing
 
-To make use of new development of AWT,
+To make use of new development of AWT:
 
 ```bash
 git checkout main
@@ -29,7 +29,6 @@ git rebase --onto main last-awt remotes/AWT/main
 git rebase HEAD main && git push
 git tag -d last-awt && git tag last-awt remotes/AWT/main && git push --tags --force
 ```
-
 
 ## Testing
 
@@ -60,3 +59,16 @@ Open in chrome localhost:8383
   * https://search.google.com/test/rich-results?hl=fr
   * https://validator.schema.org/
 * [Open Graph testing](https://www.opengraph.xyz/)
+
+
+# Rebasing
+
+To make use of new development of AWT:
+
+```bash
+git checkout main
+git fetch AWT main
+git rebase --onto main last-awt remotes/AWT/main
+git rebase HEAD main && git push
+git tag -d last-awt && git tag last-awt remotes/AWT/main && git push --tags --force
+```
