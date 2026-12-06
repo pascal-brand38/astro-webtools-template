@@ -43,6 +43,46 @@ npx playwright install
 npx playwright wk
 ```
 
+Testing on real devices:
+* [Browserling](https://www.browserling.com/)
+
+### Apache server
+
+Cf. https://www.youtube.com/watch?v=3EAj9tsXLFU and https://www.youtube.com/watch?v=j-sB_6eRFck
+
+* Install Php 8 for windows:
+  * At https://windows.php.net/download/, install VS17 x64 **Thread Safe** zip file.
+  * Extract in C:\php
+  * Add C:\php to the ```PATH``` windows environment variable, and ```.bashrc```
+* Install smtpd (cf. https://httpd.apache.org/mod_smtpd/install.html)
+  ```
+  cd /c/tmp
+  svn checkout https://svn.apache.org/repos/asf/httpd/mod_smtpd/trunk mod_smtpd
+  ```
+* Install Apache:
+  * From https://httpd.apache.org/, and then ```a number of third party vendors```, and
+  install ```Apache Lounge```
+  * Copy ```Apache24``` to the root of ```C:\```
+  * Edit ```C:\Apache24\conf\httpd.conf``` and fix the following:
+    * uncomment LoadModule of modules/mod_headers.so and modules/mod_rewrite.so
+    * in ```<Directory "${SRVROOT}/htdocs">```, set AllowOverride to All instead of None
+    * add at the end of the file:
+```
+AddHandler application/x-httpd-php .php
+AddType application/x-httpd-php .php .html
+LoadModule php_module "C:/php/php8apache2_4.dll"
+PHPIniDir "C:/php"
+DirectoryIndex index.php
+```
+
+And then run the apache server using```/c/Apache24/bin/httpd.exe```
+
+Compile and copy the astro website:
+```
+npm run build
+cp -r www/. /c/Apache24/htdocs
+```
+
 ### Tools
 
 * [YellowTools](https://yellowlab.tools/). To test on local:
@@ -59,6 +99,17 @@ Open in chrome localhost:8383
   * https://search.google.com/test/rich-results?hl=fr
   * https://validator.schema.org/
 * [Open Graph testing](https://www.opengraph.xyz/)
+
+
+## Development
+
+### SVG
+
+* use ```inkscape``` to modify the created svg file
+* [pngtosvg](https://pngtosvg.com/)
+* [svgomg](https://svgomg.net/) to optimize the svg size
+* more optimization with ```svgo favicon.svg``` once svg is install
+  using ```npm install -g svgo```
 
 
 # Rebasing
