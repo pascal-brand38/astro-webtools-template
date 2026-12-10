@@ -99,7 +99,15 @@ Open in chrome localhost:8383
   * https://search.google.com/test/rich-results?hl=fr
   * https://validator.schema.org/
 * [Open Graph testing](https://www.opengraph.xyz/)
+* [Sitemap Validation](https://www.xml-sitemaps.com/)
+* [url-link-checker](https://github.com/pascal-brand38/url-link-checker)
 
+### Analytics
+
+* add sitemap.xml in
+  * [Google Search Console](https://search.google.com/search-console/about)
+  * [Bing Webmaster](https://www.bing.com/webmasters)
+  * check robots.txt correctly links to sitemap.xml
 
 ## Development
 
