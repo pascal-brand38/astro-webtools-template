@@ -1,0 +1,46 @@
+---
+// Copyright (c) Pascal Brand
+// MIT License
+// part of AWT (astro-webtools-template)
+//
+// set style with variable --iconcircle-fg and --iconcircle-bg to set the colors of the icon
+// and the background
+// otherwise, uses the default colors set in the component
+//    --awt-iconcircle-fg: var(--awt-bg-color-2)
+//    --awt-iconcircle-bg: var(--awt-bg-color)
+
+import { Icon } from 'astro-icon/components'
+import type { HTMLAttributes } from 'astro/types'
+
+interface Props extends HTMLAttributes<'span'> {
+  /** name of the icon to display
+   * @example "mdi:gardening"
+   */
+
+  name: string
+  /** size of the icon circle
+   * @default 32
+   */
+  size?: number
+}
+
+const { name, size=32, class: className, style, ...props } = Astro.props as Props
+
+---
+
+<span class:list={[className, "icon-circle"]} style={`--awt-iconcircle-sizePx: ${size}px; ${style || ''}`} {...props}>
+  <Icon name={name} size={size-10} />
+</span>
+
+<style>
+  .icon-circle {
+    border-radius: 50%;
+    color: var(--awt-iconcircle-fg, var(--awt-bg-color));
+    background-color: var(--awt-iconcircle-bg, var(--awt-bg-color-2));
+    width: var(--awt-iconcircle-sizePx);
+    height: var(--awt-iconcircle-sizePx);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
