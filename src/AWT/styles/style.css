@@ -106,3 +106,44 @@ body {
 .awt-container .black-line {
   border-bottom: 1px solid var(--awt-color-2);
 }
+
+/*
+ * animation
+ *   hightlights an icon adding an animation that rotates and zoom the icon
+ */
+.awt-animate-rotate-and-zoom {
+  transform-origin: center;
+  animation: awt-animate-rotate-and-zoom 2.5s ease-in-out infinite;
+}
+
+/* Pause the animation on hover so that the user is not bothered */
+.awt-animate-rotate-and-zoom:hover {
+  animation-play-state: paused;
+}
+
+@keyframes awt-animate-rotate-and-zoom {
+  0%, 55%, 100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  10% {
+    rotate: 28deg;
+    scale: 1.2;
+  }
+  20% {
+    rotate: -24deg;
+    scale: 1.2;
+  }
+  30% {
+    rotate: 18deg;
+    scale: 1.12;
+  }
+  40% {
+    rotate: -12deg;
+    scale: 1.06;
+  }
+  50% {
+    rotate: 5deg;
+    scale: 1;
+  }
+}
