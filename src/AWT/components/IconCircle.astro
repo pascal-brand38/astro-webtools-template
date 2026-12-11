@@ -22,13 +22,18 @@ interface Props extends HTMLAttributes<'span'> {
    * @default 32
    */
   size?: number
+
+  /** true to animate the icon
+   * @default false
+   */
+  animate?: boolean
 }
 
-const { name, size=32, class: className, style, ...props } = Astro.props as Props
+const { name, size=32, class: className, animate, style, ...props } = Astro.props as Props
 
 ---
 
-<span class:list={[className, "icon-circle"]} style={`--awt-iconcircle-sizePx: ${size}px; ${style || ''}`} {...props}>
+<span class:list={[className, "icon-circle", animate ? 'awt-animate-rotate-and-zoom' : null]} style={`--awt-iconcircle-sizePx: ${size}px; ${style || ''}`} {...props}>
   <Icon name={name} size={size-10} />
 </span>
 
@@ -43,4 +48,5 @@ const { name, size=32, class: className, style, ...props } = Astro.props as Prop
     align-items: center;
     justify-content: center;
   }
+
 </style>

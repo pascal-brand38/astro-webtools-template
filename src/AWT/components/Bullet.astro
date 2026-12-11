@@ -22,12 +22,22 @@ interface Props extends HTMLAttributes<'div'> {
    * @default 32
    */
   size?: number
+
+  /** alignment of the icon of the bullet
+   * @default center
+   */
+  align?: 'start' | 'center' | 'end'
+
+  /** true to animate the icon
+   * @default false
+   */
+  animate?: boolean
 }
-const { name, size=32, class: className, style, ...props } = Astro.props as Props
+const { name, size=32, class: className, style, align='center', animate, ...props } = Astro.props as Props
 ---
 
-<div class:list={[className, "bullet-container"]} style={`--awt-bullet-sizePx: ${size}px; ${style || ''}`} {...props}>
-  <IconCircle name={name} size={size}/>
+<div class:list={[className, "bullet-container"]} style={`--awt-bullet-sizePx: ${size}px; --awt-bullet-align: ${align}; ${style || ''}`} {...props}>
+  <IconCircle name={name} size={size} animate={animate} />
   <div>
     <slot/>
   </div>
@@ -37,8 +47,9 @@ const { name, size=32, class: className, style, ...props } = Astro.props as Prop
 .bullet-container {
   display: grid;
   grid-template-columns: var(--awt-bullet-sizePx) 1fr;
-  align-items: center;
+  align-items: var(--awt-bullet-align);
   gap: .8rem;
   margin: .8rem 0;
 }
+
 </style>
