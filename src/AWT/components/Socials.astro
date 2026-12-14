@@ -15,7 +15,7 @@ const config: Config = configUntyped as Config
 { config.socials && (
 <>
 {
-  config.socials.map((social) => (
+  config.socials.map((social) => (!social.invisible &&
     <Social name={social.name} href={social.href} shape={social.shape} color={social.color} size={social.size} />
   ))
 }

@@ -86,18 +86,22 @@ interface Props {
   color?: string
   size?: number
   href: string
+  classA?: string
+  classIcon?: string
 }
 
-const { name, shape = 'circle', color = undefined, size, href } = Astro.props
+const { name, shape = 'circle', color, size, href, classIcon, classA } = Astro.props
 ---
 
 <a
+  class={classA}
   href={href}
   aria-label={name}
   target="_blank"
   rel="noopener noreferrer">
 
   <Icon
+    class={classIcon}
     name={socials[name][shape].icon}
     size={ size ?? socials[name][shape].size}
     color={color ?? socials[name][shape].color}

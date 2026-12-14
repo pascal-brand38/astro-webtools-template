@@ -20,7 +20,7 @@ export interface NavUrlType {
   }
 }
 
-export type SocialName = 'facebook' | 'youtube'
+export type SocialName = 'facebook' | 'instagram' | 'googlemap' | 'planity' | 'youtube'
 
 /** Config of AWT usage
  * It is the object type stored in @src/config/config.json
@@ -67,6 +67,7 @@ export interface Config {
     shape?: 'circle' | 'square'
     color?: string
     size?: number
+    invisible?: boolean
   }[]
 
   navPages?: NavUrlType[] | false
