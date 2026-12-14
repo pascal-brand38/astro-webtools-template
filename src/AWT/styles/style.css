@@ -114,11 +114,7 @@ body {
 .awt-animate-rotate-and-zoom {
   transform-origin: center;
   animation: awt-animate-rotate-and-zoom 2.5s ease-in-out infinite;
-}
-
-/* Pause the animation on hover so that the user is not bothered */
-.awt-animate-rotate-and-zoom:hover {
-  animation-play-state: paused;
+  animation-delay: random(0s, 2.5s);  /* so that all animation do not start at the same time. not a problem if not supported */
 }
 
 @keyframes awt-animate-rotate-and-zoom {
