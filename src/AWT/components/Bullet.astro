@@ -32,12 +32,23 @@ interface Props extends HTMLAttributes<'div'> {
    * @default false
    */
   animate?: boolean
+
+  href?: string;
 }
-const { name, size=32, class: className, style, align='center', animate, ...props } = Astro.props as Props
+const { name, size=32, class: className, style, align='center', animate, href, ...props } = Astro.props as Props
+
 ---
 
 <div class:list={[className, "bullet-container"]} style={`--awt-bullet-sizePx: ${size}px; --awt-bullet-align: ${align}; ${style || ''}`} {...props}>
+  { href &&
+    <a href={href}>
   <IconCircle name={name} size={size} animate={animate} />
+    </a>
+  }
+  { !href &&
+    <IconCircle name={name} size={size} animate={animate} />
+  }
+
   <div>
     <slot/>
   </div>
