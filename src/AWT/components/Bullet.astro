@@ -42,7 +42,7 @@ const { name, size=32, class: className, style, align='center', animate, href, .
 <div class:list={[className, "bullet-container"]} style={`--awt-bullet-sizePx: ${size}px; --awt-bullet-align: ${align}; ${style || ''}`} {...props}>
   { href &&
     <a href={href}>
-  <IconCircle name={name} size={size} animate={animate} />
+      <IconCircle name={name} size={size} animate={animate} />
     </a>
   }
   { !href &&
