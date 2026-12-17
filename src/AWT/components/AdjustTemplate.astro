@@ -1,0 +1,131 @@
+---
+// Copyright (c) Pascal Brand
+// MIT License
+// part of AWT (astro-webtools-template)
+//
+
+import type { HTMLAttributes } from 'astro/types';
+
+const vars = [
+  { cssvar: '--awt-color', type: 'color' },
+  { cssvar: '--awt-color-2', type: 'color' },
+  { cssvar: '--awt-color-3', type: 'color' },
+  { cssvar: '--awt-bg-color', type: 'color' },
+  { cssvar: '--awt-bg-color-2', type: 'color' },
+  { cssvar: '--awt-bg-color-3', type: 'color' },
+  { cssvar: '--awt-font-family', type: 'text' },
+  { cssvar: '--awt-font-family-2', type: 'text' },
+  { cssvar: '--awt-font-family-3', type: 'text' },
+  { cssvar: '--awt-root-font-size', type: 'range', varSuffix: 'px' },
+  { cssvar: '--awt-body-font-size', type: 'range', varSuffix: 'px' },
+]
+
+---
+
+<div class="grid">
+  { vars.map(desc => (
+    <div class="column-1">
+      <input
+        class="awt-template-input"
+        data-cssvar={desc.cssvar}
+        data-varsuffix={desc.varSuffix || ''}
+        type={desc.type as HTMLAttributes<'input'>['type']}
+        min="6"
+        max="30"
+        step="1"
+      />
+    </div>
+    <div class="awt-template-value" data-cssvar={desc.cssvar}> </div>
+  ))}
+</div>
+
+<style>
+  .column-1 {
+    width: 100%;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-size: 16px;
+    column-gap: 16px;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  input[type='text'] {
+    border: 1px solid var(--awt-bg-color-2);
+  }
+
+  input[type='range'] {
+    background-color: white;
+    background: white;
+  }
+
+  input[type='range'] {
+    -webkit-appearance: none; /* Désactive le style par défaut sur WebKit */
+    appearance: none;
+    height: 4px;
+    background: #e2e8f0; /* Couleur de fond de la piste */
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Curseur - Chrome, Edge, Safari */
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #2563eb; /* Couleur du curseur */
+    border-radius: 50%;
+    margin-top: -6px; /* Centre verticalement sur la piste */
+  }
+
+  /* Curseur - Firefox */
+  input[type='range']::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #2563eb;
+    border: none;
+    border-radius: 50%;
+  }
+
+  /* Piste - Firefox */
+  input[type='range']::-moz-range-track {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+  }
+</style>
+
+<script>
+  const computedStyle = getComputedStyle(document.documentElement)
+
+  const els = new Map<string, Element>
+  document.querySelectorAll('div.awt-template-value').forEach((el: Element) => {
+    const div = el as HTMLDivElement
+    const cssvar = div.dataset.cssvar as string
+    els.set(cssvar, el)
+  })
+
+  document.querySelectorAll('input.awt-template-input').forEach((el: Element) => {
+    const input = el as HTMLInputElement
+    const cssvar = input.dataset.cssvar
+    const varsuffix = input.dataset.varsuffix
+    const cssVarValue = computedStyle.getPropertyValue(cssvar!).trim();
+    input.value = cssVarValue;
+    if (!els.get(cssvar!)) {
+      console.log(`NO ${cssvar}`)
+    } else {
+      els.get(cssvar!)!.innerHTML = `${cssvar}: ${input.value}${varsuffix};`
+    }
+    input.addEventListener('input', () => {
+      // document.body.style.setProperty(cssvar!, `${input.value}${varsuffix}`)
+      document.documentElement.style.setProperty(cssvar!, `${input.value}${varsuffix}`)
+      els.get(cssvar!)!.innerHTML = `${cssvar}: ${input.value}${varsuffix};`
+    });
+  });
+
+</script>
