@@ -9,6 +9,20 @@
  * these are the styles defined by the AWT
  */
 
+/* reset input default styling */
+input {
+  -webkit-appearance: none; /* Safari / older WebKit support */
+  appearance: none;
+  background: none;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  font: inherit; /* Makes input use your page's font family & size */
+  color: inherit;
+}
+
 :root {
   font-size: var(--awt-root-font-size);
 }
