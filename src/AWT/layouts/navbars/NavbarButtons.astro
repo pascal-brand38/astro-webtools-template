@@ -1,0 +1,35 @@
+---
+// Copyright (c) Pascal Brand
+// MIT License
+// part of AWT (astro-webtools-template)
+//
+// Add a menu without a hamburger
+// Makes use of
+
+/* Example usage:
+  import NavbarNoHamburger from '@AWT/layouts/navbars/NavbarNoHamburger.astro'
+  <NavbarNoHamburger />
+*/
+
+import Buttons from '@AWT/components/Buttons.astro'
+import { langFromAstroUrlPathname } from '@AWT/ts/languages.ts'
+import type { Config } from '@AWT/ts/types.ts'
+import configUntyped from '@src/config/config.json' with { type: 'json' }
+const config: Config = configUntyped as Config
+
+const lang = langFromAstroUrlPathname(Astro.url.pathname)
+
+const buttons = config.navPages ? config.navPages.map(nav => { return { text: nav[lang].alt, href: nav[lang].url } }) : false
+---
+
+{ (buttons) &&
+<nav class="awt-container awt-nav__container">
+  <Buttons buttons={buttons} />
+</nav>
+}
+
+<style>
+.awt-nav__container {
+  --awt-buttons-justify-content: center;
+}
+</style>

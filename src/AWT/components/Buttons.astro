@@ -40,16 +40,19 @@ const props = Astro.props as Props
 <style>
 .buttons {
   display: flex;
-  justify-content: flex-end;
-  gap: 1rem;
+  justify-content: var(--awt-buttons-justify-content, flex-end);
+  flex-wrap: balance;
+  align-items: center;
+  gap: 0.5rem 1rem;
   margin: 1rem;
 }
 
 .buttons button {
+  margin: 0;
   cursor: pointer;
-  padding: 0.5rem;
-  border: 2px solid var(--awt-color);
-  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--awt-color);
+  border-radius: .8rem;
   background-color: var(--awt-bg-color-2);
   font-size: 1rem;
   font-weight: bold;

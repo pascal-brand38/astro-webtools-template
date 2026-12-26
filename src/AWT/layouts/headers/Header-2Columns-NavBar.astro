@@ -12,13 +12,22 @@
 
 import Socials from '@AWT/components/Socials.astro'
 import TranslateFlags from '@AWT/components/TranslateFlags.astro'
-import NavPureCss from '@AWT/components/NavBarPureCss.astro'
 import AWTImage from '@AWT/components/AWTImage.astro'
 import { Icon } from 'astro-icon/components' // Material Design Icons (mdi) icons can be chosen from https://icon-sets.iconify.design/mdi/
+
+import NavbarPureCss from '@AWT/layouts/navbars/NavbarPureCss.astro'
+import NavbarButtons from '@AWT/layouts/navbars/NavbarButtons.astro'
 
 import type { Config } from '@AWT/ts/types.ts'
 import configUntyped from '@src/config/config.json' with { type: 'json' }
 const config: Config = configUntyped as Config
+
+interface Props {
+  navbar?: 'NavbarPureCss' | 'NavbarButtons'
+}
+
+const { navbar='NavbarPureCss' } = Astro.props
+
 ---
 
 {/*
@@ -62,7 +71,8 @@ If so, fix it using notepad++:
   </div>
 </header>
 
-<NavPureCss />
+{ navbar && navbar==='NavbarPureCss' && <NavbarPureCss /> }
+{ navbar && navbar==='NavbarButtons' && <NavbarButtons /> }
 
 <style>
   /*
