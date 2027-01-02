@@ -16,8 +16,8 @@ const vars = [
   { cssvar: '--awt-font-family', type: 'text' },
   { cssvar: '--awt-font-family-2', type: 'text' },
   { cssvar: '--awt-font-family-3', type: 'text' },
-  { cssvar: '--awt-root-font-size', type: 'range', varSuffix: 'px' },
-  { cssvar: '--awt-body-font-size', type: 'range', varSuffix: 'px' },
+  { cssvar: '--awt-root-font-size', type: 'range', varSuffix: 'px', max:50, step:1, },
+  { cssvar: '--awt-body-font-size', type: 'range', varSuffix: 'rem', max:5, step:0.02, },
 ]
 
 ---
@@ -30,9 +30,9 @@ const vars = [
         data-cssvar={desc.cssvar}
         data-varsuffix={desc.varSuffix || ''}
         type={desc.type as HTMLAttributes<'input'>['type']}
-        min="6"
-        max="30"
-        step="1"
+        min="0"
+        max={ desc.max ?? 50}
+        step={ desc.step ?? .05}
       />
     </div>
     <div class="awt-template-value" data-cssvar={desc.cssvar}> </div>
@@ -101,6 +101,8 @@ const vars = [
 </style>
 
 <script>
+  let rem: number;
+  const remCssVar = '--awt-root-font-size'
   const computedStyle = getComputedStyle(document.documentElement)
 
   const els = new Map<string, Element>
@@ -112,14 +114,23 @@ const vars = [
 
   document.querySelectorAll('input.awt-template-input').forEach((el: Element) => {
     const input = el as HTMLInputElement
+    const type = input.type
     const cssvar = input.dataset.cssvar
     const varsuffix = input.dataset.varsuffix
     const cssVarValue = computedStyle.getPropertyValue(cssvar!).trim();
-    input.value = cssVarValue;
+    console.log(cssVarValue)
+    if (type === 'range') {
+      input.value = String(parseFloat(cssVarValue))
+    } else {
+      input.value = cssVarValue
+    }
     if (!els.get(cssvar!)) {
       console.log(`NO ${cssvar}`)
     } else {
       els.get(cssvar!)!.innerHTML = `${cssvar}: ${input.value}${varsuffix};`
+      if (remCssVar === cssvar) {
+        rem = parseInt(input.value)
+      }
     }
     input.addEventListener('input', () => {
       // document.body.style.setProperty(cssvar!, `${input.value}${varsuffix}`)
