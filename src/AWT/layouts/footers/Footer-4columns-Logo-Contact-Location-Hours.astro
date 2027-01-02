@@ -13,6 +13,7 @@
 
 import { translate } from '@AWT/ts/translate'
 import AWTImage from '@AWT/components/AWTImage.astro'
+import Columns from '@AWT/layouts/Columns.astro'
 import { langFromAstroUrlPathname } from '@AWT/ts/languages'
 import { digits2, astroBuildTimeConstants } from '@src/astro-build-time-constants'
 import { Icon } from 'astro-icon/components' // Material Design Icons (mdi) icons can be chosen from https://icon-sets.iconify.design/mdi/
@@ -33,7 +34,7 @@ const lang = langFromAstroUrlPathname(Astro.url.pathname)
 <hr />
 
 <footer class="awt-container awt-footer__container">
-  <div class="awt-footer-grid">
+  <Columns>
     { config.logo &&
     <div class="hide-on-small-and-down" >
       <AWTImage style="max-width: 200px; max-height: 100px;" name={config.logo} alt={config.companyName ? config.companyName : ''} />
@@ -75,7 +76,7 @@ const lang = langFromAstroUrlPathname(Astro.url.pathname)
       </p>
       { props.openinghours.map(hours => <div> {hours} </div>) }
     </div>
-  </div>
+  </Columns>
 
   <div class="copyright">
     { (config.siret) &&
@@ -111,33 +112,22 @@ const lang = langFromAstroUrlPathname(Astro.url.pathname)
     list-style: none;
   }
 
-  .awt-footer-grid {
-    display: flex; /* IE11 support: when display:grid is not supported */
-    flex-wrap: wrap;
-
-    display: grid;
-    grid-template-columns: 1fr; /* 1-columns by default */
-    grid-gap: 1rem;
+  footer {
+    --awt-columns-small-grid-template-columns: 1fr;
+    --awt-columns-medium-grid-template-columns: 1fr 1fr;
+    --awt-columns-large-grid-template-columns: 1fr 1fr 1fr 1fr;
+    --awt-columns-small-gap: 1rem;
+    --awt-columns-medium-gap: 1rem;
+    --awt-columns-large-gap: 1rem;
   }
 
-  @media (min-width: 601px) {
-    .awt-footer-grid {
-      grid-template-columns: 1fr 1fr; /* 2-columns on medium screen */
-    }
-  }
-  @media (min-width: 993px) {
-    .awt-footer-grid {
-      grid-template-columns: 1fr 1fr 1fr 1fr; /* 4-columns on large screen */
-    }
-  }
-
-  .awt-footer-grid .title-col {
+  .title-col {
     font-size: 1.2rem;
     font-weight: 500;
     margin: 0;
   }
 
-  footer .copyright {
+  .copyright {
     font-size: var(--awt-size-xs);
     margin-top: var(--awt-margin-m);
     text-align: center;
