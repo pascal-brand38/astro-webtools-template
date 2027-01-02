@@ -1,0 +1,57 @@
+---
+// Copyright (c) Pascal Brand
+// MIT License
+//
+// Responsive columns (1fr on small and medium screens, and 1fr 1fr on larges screens),
+// with a 2rem gap
+//
+// variables default values are:
+//   --awt-columns-small-grid-template-columns: 1fr;
+//   --awt-columns-medium-grid-template-columns: 1fr;
+//   --awt-columns-large-grid-template-columns: 1fr 1fr;
+//   --awt-columns-small-gap: 2rem;
+//   --awt-columns-medium-gap: 2rem;
+//   --awt-columns-large-gap: 2rem;
+
+/*
+import Columns from '@AWT/layouts/Columns.astro'
+<Column style='--awt-columns-medium-grid-template-columns: 1fr 1fr;'>
+  <div> ... </div>
+  <div> ... </div>
+</Column>
+*/
+
+import type { HTMLAttributes } from 'astro/types'
+interface Props extends HTMLAttributes<'div'> { }
+
+const { class: className, ...props } = Astro.props as Props
+
+---
+
+<div class:list=`${className} columns` {...props}>
+  <slot />
+</div>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: var(--awt-columns-grid-small-template-columns, 1fr);
+    gap: var(--awt-columns-small-gap, 2rem);
+  }
+
+  /* medium screen only */
+  @media (min-width: 601px) and (max-width: 992px) {
+    .columns {
+      grid-template-columns: var(--awt-columns-medium-grid-template-columns, 1fr);
+      gap: var(--awt-columns-medium-gap, 2rem);
+    }
+  }
+
+  /* large screen only */
+  @media (min-width: 993px) {
+    .columns {
+      grid-template-columns: var(--awt-columns-large-grid-template-columns, 1fr 1fr);
+      gap: var(--awt-columns-large-gap, 2rem);
+    }
+  }
+</style>
